@@ -1,0 +1,20 @@
+:root{ --bg:#fff; --text:#111; --border:#e5e7eb; }
+*{ box-sizing:border-box }
+html,body{ margin:0; padding:0; background:var(--bg); color:var(--text); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; }
+.main-content{ padding:12px }
+.app{ display:grid; grid-template-columns: 1fr; min-height:100vh }
+.content{ background:#fff }
+.topbar{ border-bottom:1px solid var(--border); padding:6px 12px; color:#6b7280; font-size:12px }
+.content-inner{ padding:16px }
+.card{ border:1px solid var(--border); border-radius:10px; padding:12px; background:#fff }
+.row{ display:flex; gap:8px; align-items:center }
+.btn{ appearance:none; border:1px solid var(--border); border-radius:6px; padding:8px 12px; background:#fff; cursor:pointer }
+.btn.primary{ background:#2563eb; color:#fff; border-color:#2563eb }
+.btn.info{ background:#e0f2fe; border-color:#bae6fd; color:#075985 }
+.btn.xs{ padding:4px 8px; font-size:12px }
+.btn.loading{ opacity:.7; pointer-events:none }
+.editor-box{ width:100%; aspect-ratio: 16/10; min-height:420px }
+.editor-box > textarea{ width:100%; height:100%; border:0; outline:0; padding:12px; resize:none }
+.modal-backdrop{ position:fixed; inset:0; background:rgba(0,0,0,.25); display:flex; align-items:center; justify-content:center; z-index:70 }
+.modal{ background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px; box-shadow:0 10px 24px rgba(0,0,0,.2) }
+.muted{ color:#6b7280 }

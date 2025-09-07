@@ -1,0 +1,17 @@
+"use strict";(()=>{var e={};e.id=290,e.ids=[290],e.modules={399:e=>{e.exports=require("next/dist/compiled/next-server/app-page.runtime.prod.js")},517:e=>{e.exports=require("next/dist/compiled/next-server/app-route.runtime.prod.js")},5889:(e,t,n)=>{n.r(t),n.d(t,{originalPathname:()=>g,patchFetch:()=>y,requestAsyncStorage:()=>c,routeModule:()=>l,serverHooks:()=>m,staticGenerationAsyncStorage:()=>d});var r={};n.r(r),n.d(r,{POST:()=>u});var s=n(9303),a=n(8716),o=n(670),i=n(7070),p=n(9293);async function u(e){try{let{prompt:t,context:n,persona:r,model:s}=await e.json();if("1"===process.env.GEMINI_MOCK)return i.NextResponse.json({variants:[{title:"案A",body:"見出しA\n- 要点1\n- 要点2\n- 要点3\nCTA: 今すぐチェック"},{title:"案B",body:"見出しB\n- ポイント1\n- ポイント2\n- ポイント3\nCTA: 詳細を見る"},{title:"案C",body:"見出しC\n- 強み1\n- 強み2\n- 強み3\nCTA: 申し込み"}]});let a=process.env.GOOGLE_API_KEY,o=process.env.GEMINI_MODEL||"gemini-1.5-flash-latest",u="string"==typeof s&&/^(gemini)/i.test(s)?s:o;if(!a)return i.NextResponse.json({error:"GOOGLE_API_KEY is not set"},{status:500});let l=`あなたは広告用ショート動画のコピーライターです。与えられた素材とターゲット（ペルソナ）に対して、実務で使える要約/文案を3案出力してください。
+
+必須フォーマット（厳守）:
+- 見出し + 箇条書き（3〜5点） + 最後にCTA 1行
+- 出力は JSON のみ（説明文や余計な文字は出さない）。
+- 形式: {"variants":[{"title":"...","body":"..."},{...},{...}]}
+- body にはマークダウンの見出し(# )や箇条書き(- )を用いて、読みやすく整形すること。
+`,c=(e,t=4e3)=>"string"==typeof e?e.slice(0,t):"",d=r?`
+
+[ペルソナ]
+属性:${c(r.attributes,200)}
+課題:${c(r.problem,200)}
+状況:${c(r.context,200)}
+KPI:${c(r.kpi,100)}`:"",m=`【指示】${c(t,200)||"要約して、3案のコピー案を作成"}
+
+【素材】
+${c(n)}${d}`,g={systemInstruction:{role:"system",parts:[{text:l}]},contents:[{role:"user",parts:[{text:m}]}],generationConfig:{temperature:.5,topP:.9}},y=async()=>(0,p.k)(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(u)}:generateContent?key=`+a,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(g),timeoutMs:15e3}),h=await (0,p.X)(y,2,400);if(!h.ok){let e=await h.text();return i.NextResponse.json({error:`Gemini API error: ${h.status} ${e}`},{status:500})}let x=await h.json(),f=x?.candidates?.[0]?.content?.parts?.map(e=>e.text).join("\n")||"",v=[];try{let e=f.match(/```(?:json)?([\s\S]*?)```/i),t=e?e[1]:(f.match(/\{[\s\S]*\}$/)||[f])[0],n=JSON.parse(t);Array.isArray(n?.variants)&&(v=n.variants)}catch{}return v.length||(v=[{title:"案A",body:f}]),i.NextResponse.json({variants:v})}catch(e){return i.NextResponse.json({error:e?.message||"unknown error"},{status:500})}}let l=new s.AppRouteRouteModule({definition:{kind:a.x.APP_ROUTE,page:"/api/generate/route",pathname:"/api/generate",filename:"route",bundlePath:"app/api/generate/route"},resolvedPagePath:"/Users/uenoyuuta/aicmo/web/src/app/api/generate/route.ts",nextConfigOutput:"",userland:r}),{requestAsyncStorage:c,staticGenerationAsyncStorage:d,serverHooks:m}=l,g="/api/generate/route";function y(){return(0,o.patchFetch)({serverHooks:m,staticGenerationAsyncStorage:d})}},9293:(e,t,n)=>{async function r(e,t={}){let{timeoutMs:n=15e3,...r}=t,s=new AbortController,a=setTimeout(()=>s.abort(),n);try{return await fetch(e,{...r,signal:s.signal})}finally{clearTimeout(a)}}async function s(e,t=2,n=300){let r;for(let s=0;s<t;s++)try{return await e()}catch(e){r=e,s<t-1&&await new Promise(e=>setTimeout(e,n))}throw r}n.d(t,{X:()=>s,k:()=>r})}};var t=require("../../../webpack-runtime.js");t.C(e);var n=e=>t(t.s=e),r=t.X(0,[377,972],()=>n(5889));module.exports=r})();
